@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jota K Automotriz — Taller Mecánico</title>
+  <meta name="description" content="Jota K Automotriz — Taller mecánico en Chile. Diagnóstico preciso, trabajo garantizado. Mantención, frenos, motor, electricidad y más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --yellow:      #FFD600;
+      --yellow-dim:  rgba(255,214,0,0.12);
+      --black:       #0a0a0a;
+      --black-2:     #111111;
+      --black-3:     #161616;
+      --black-4:     #1e1e1e;
+      --white:       #FFFFFF;
+      --gray:        #888888;
+      --gray-light:  #CCCCCC;
+      --green-wa:    #25D366;
+      --ease:        cubic-bezier(0.4, 0, 0.2, 1);
+      --t:           0.3s;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg { display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       UTILITY — SPEED STRIPE PATTERN (reused on multiple sections)
+    ============================================================ */
+    .speed-bg {
+      background-image: repeating-linear-gradient(
+        -68deg,
+        transparent 0, transparent 38px,
+        rgba(255,214,0,0.018) 38px, rgba(255,214,0,0.018) 39px
+      );
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 1000;
+      padding: 1.4rem 0;
+      transition: background var(--t) var(--ease),
+                  padding    var(--t) var(--ease),
+                  box-shadow var(--t) var(--ease),
+                  border-color var(--t) var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 0.85rem 0;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.7);
+      border-bottom-color: rgba(255,214,0,0.12);
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo */
+    .nav-logo { display: flex; align-items: center; gap: 0.6rem; }
+
+    .logo-badge {
+      width: 44px; height: 44px;
+      background: var(--yellow);
+      clip-path: polygon(0 0, 100% 0, 100% 72%, 84% 100%, 0 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-badge span {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.45rem;
+      color: var(--black);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .logo-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .logo-text small {
+      display: block;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      color: var(--yellow);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-light);
+      transition: color var(--t);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--yellow);
+      transition: width var(--t) var(--ease);
+    }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--yellow) !important;
+      color: var(--black) !important;
+      padding: 0.45rem 1.1rem;
+      font-weight: 800 !important;
+      clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+      transition: background var(--t) !important;
+    }
+    .nav-wa:hover { background: #fff !important; }
+    .nav-wa::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      transform-origin: center;
+      transition: transform var(--t), opacity var(--t);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .mobile-nav {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .mobile-nav.open { opacity: 1; pointer-events: all; }
+    .mobile-nav a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color var(--t);
+    }
+    .mobile-nav a:hover { color: var(--yellow); }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    /* Grid lines */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,214,0,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,214,0,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+    /* Diagonal speed lines */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        -68deg,
+        transparent 0, transparent 46px,
+        rgba(255,214,0,0.022) 46px, rgba(255,214,0,0.022) 47px
+      );
+      pointer-events: none;
+    }
+
+    /* Yellow radial glow */
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(255,214,0,0.07) 0%, transparent 68%);
+      top: 50%; left: 45%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* Side accent bar */
+    .hero-accent-bar {
+      position: absolute;
+      top: 0; bottom: 0;
+      right: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, transparent 0%, var(--yellow) 40%, var(--yellow) 60%, transparent 100%);
+      opacity: 0.35;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      padding-top: 7rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,214,0,0.08);
+      border: 1px solid rgba(255,214,0,0.25);
+      padding: 0.28rem 0.85rem;
+      margin-bottom: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      clip-path: polygon(0 0, 100% 0, 97% 100%, 3% 100%);
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--yellow);
+      border-radius: 50%;
+      animation: blink 2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.3; transform: scale(0.7); }
+    }
+
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.8rem, 13vw, 10rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-headline .line-yellow {
+      color: var(--yellow);
+      display: block;
+      position: relative;
+    }
+    /* Shadow duplicate for depth */
+    .hero-headline .line-yellow::before {
+      content: attr(data-t);
+      position: absolute;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,214,0,0.18);
+      top: 5px; left: 5px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: clamp(0.95rem, 2.5vw, 1.35rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      color: var(--gray-light);
+      max-width: 460px;
+      line-height: 1.65;
+      margin-bottom: 2.75rem;
+    }
+    .hero-tagline strong { color: var(--white); font-weight: 600; }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ---- shared button styles ---- */
+    .btn-yellow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--yellow);
+      color: var(--black);
+      padding: 0.95rem 2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+      transition: background var(--t), transform var(--t);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-yellow::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,0.9);
+      transform: translateX(-110%) skewX(-16deg);
+      transition: transform 0.45s var(--ease);
+    }
+    .btn-yellow:hover::before { transform: translateX(110%) skewX(-16deg); }
+    .btn-yellow:hover { transform: translateY(-2px); }
+    .btn-yellow > * { position: relative; z-index: 1; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--white);
+      padding: 0.95rem 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: border-color var(--t), color var(--t);
+    }
+    .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* ---- Ticker ---- */
+    .ticker {
+      margin-top: 4rem;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,214,0,0.18);
+      border-bottom: 1px solid rgba(255,214,0,0.18);
+      background: rgba(255,214,0,0.035);
+      padding: 0.65rem 0;
+      position: relative;
+      z-index: 2;
+    }
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: scroll-left 28s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .ticker-item::after {
+      content: '//';
+      opacity: 0.3;
+    }
+    @keyframes scroll-left {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SHARED SECTION LAYOUT
+    ============================================================ */
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.8rem;
+    }
+    .sec-label::before {
+      content: '';
+      width: 2rem; height: 2px;
+      background: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 0.93;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    /* Yellow top rule on sections */
+    .top-line::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+    }
+
+    /* ============================================================
+       SERVICIOS
+    ============================================================ */
+    #servicios {
+      padding: 7rem 0;
+      background: var(--black-2);
+      position: relative;
+    }
+
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 3.5rem;
+      gap: 2rem;
+    }
+    .services-header-note {
+      font-size: 0.88rem;
+      color: var(--gray);
+      max-width: 260px;
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .svc-card {
+      background: var(--black-3);
+      padding: 2.5rem 2rem 2.25rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background var(--t);
+    }
+    .svc-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 3px;
+      background: var(--yellow);
+      transition: width 0.4s var(--ease);
+    }
+    .svc-card:hover { background: var(--black-4); }
+    .svc-card:hover::after { width: 100%; }
+
+    .svc-num {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: rgba(255,214,0,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .svc-icon {
+      width: 46px; height: 46px;
+      color: var(--yellow);
+      margin-bottom: 1.25rem;
+      transition: transform var(--t);
+    }
+    .svc-card:hover .svc-icon { transform: scale(1.1); }
+
+    .svc-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+    }
+    .svc-desc {
+      font-size: 0.86rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       POR QUÉ ELEGIRNOS
+    ============================================================ */
+    #porque {
+      padding: 7rem 0;
+      background: var(--black);
+      position: relative;
+    }
+
+    .pq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    .pq-card {
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 3rem 2rem;
+      position: relative;
+      transition: border-color var(--t), transform var(--t);
+      overflow: hidden;
+    }
+    .pq-card:hover {
+      border-color: rgba(255,214,0,0.3);
+      transform: translateY(-5px);
+    }
+
+    /* top yellow line slides in on hover */
+    .pq-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px; width: 0;
+      background: var(--yellow);
+      transition: width 0.45s var(--ease);
+    }
+    .pq-card:hover::before { width: 100%; }
+
+    .pq-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--yellow);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .pq-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+    .pq-text {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       CONTACTO
+    ============================================================ */
+    #contacto {
+      padding: 7rem 0;
+      background: var(--black-2);
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-desc {
+      color: var(--gray);
+      line-height: 1.7;
+      margin: 1.5rem 0 2.5rem;
+      max-width: 400px;
+      font-size: 0.95rem;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: var(--green-wa);
+      color: var(--white);
+      padding: 1.1rem 2.25rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, 100% 0, 96% 100%, 4% 100%);
+      transition: background var(--t), transform var(--t);
+      margin-bottom: 2.5rem;
+    }
+    .btn-whatsapp:hover {
+      background: #20ba5a;
+      transform: translateY(-2px);
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .info-icon {
+      width: 40px; height: 40px;
+      flex-shrink: 0;
+      background: rgba(255,214,0,0.07);
+      border: 1px solid rgba(255,214,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow);
+    }
+    .info-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.2rem;
+    }
+    .info-value {
+      font-size: 0.94rem;
+      color: var(--white);
+    }
+
+    /* Right panel */
+    .contact-panel {
+      background: var(--black-3);
+      border: 1px solid rgba(255,214,0,0.1);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Giant JK watermark */
+    .contact-panel::after {
+      content: 'JK';
+      position: absolute;
+      bottom: -2rem; right: 1rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 12rem;
+      line-height: 1;
+      color: rgba(255,214,0,0.03);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .panel-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .panel-text {
+      font-size: 0.9rem;
+      color: var(--gray);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hours-table td {
+      padding: 0.55rem 0;
+      font-size: 0.875rem;
+    }
+    .hours-table td:first-child { color: var(--gray); }
+    .hours-table td:last-child { text-align: right; color: var(--white); font-weight: 500; }
+
+    .btn-full {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: #060606;
+      border-top: 1px solid rgba(255,214,0,0.1);
+      padding: 3rem 0 2rem;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo-big {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 3.8rem;
+      line-height: 1;
+      color: var(--yellow);
+      letter-spacing: -0.03em;
+    }
+    .footer-logo-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-btn {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      transition: border-color var(--t), color var(--t);
+    }
+    .social-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-d1 { transition-delay: 0.08s; }
+    .reveal-d2 { transition-delay: 0.16s; }
+    .reveal-d3 { transition-delay: 0.24s; }
+    .reveal-d4 { transition-delay: 0.32s; }
+    .reveal-d5 { transition-delay: 0.40s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .services-header-note { text-align: left; }
+
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .pq-grid       { grid-template-columns: 1fr; }
+      .contact-grid  { grid-template-columns: 1fr; gap: 3rem; }
+
+      .footer-top    { flex-direction: column; gap: 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-headline { font-size: clamp(3.2rem, 18vw, 5rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════ NAVBAR ══════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="logo-badge"><span>JK</span></div>
+        <div class="logo-text">
+          Jota K
+          <small>Automotriz</small>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#porque">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li>
+          <a href="https://wa.me/56950114832" class="nav-wa" target="_blank" rel="noopener">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+
+      <button class="hamburger" id="ham" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#servicios" onclick="closeNav()">Servicios</a>
+    <a href="#porque"    onclick="closeNav()">Nosotros</a>
+    <a href="#contacto"  onclick="closeNav()">Contacto</a>
+    <a href="https://wa.me/56950114832" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <!-- ══════════════════════ HERO ══════════════════════ -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-accent-bar"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="hero-badge-dot"></span>
+        Taller mecánico &mdash; Chile
+      </div>
+
+      <h1 class="hero-headline">
+        <span class="line-yellow reveal reveal-d1" data-t="JOTA K">JOTA K</span>
+        <span class="reveal reveal-d2">AUTOMOTRIZ</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal-d2">Taller Mecánico Especializado</p>
+
+      <p class="hero-tagline reveal reveal-d3">
+        <strong>Diagnóstico preciso. Trabajo garantizado.</strong><br>
+        Tu vehículo en las mejores manos — con la dedicación y la técnica que merece.
+      </p>
+
+      <div class="hero-ctas reveal reveal-d4">
+        <a href="https://wa.me/56950114832" class="btn-yellow" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <span>Escribir por WhatsApp</span>
+        </a>
+        <a href="#servicios" class="btn-ghost">
+          Ver servicios
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Ticker tape -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <span class="ticker-item">Mantención preventiva</span>
+        <span class="ticker-item">Diagnóstico computarizado</span>
+        <span class="ticker-item">Frenos &amp; suspensión</span>
+        <span class="ticker-item">Sistema eléctrico</span>
+        <span class="ticker-item">Motor &amp; transmisión</span>
+        <span class="ticker-item">Alineación &amp; balanceo</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item">Mantención preventiva</span>
+        <span class="ticker-item">Diagnóstico computarizado</span>
+        <span class="ticker-item">Frenos &amp; suspensión</span>
+        <span class="ticker-item">Sistema eléctrico</span>
+        <span class="ticker-item">Motor &amp; transmisión</span>
+        <span class="ticker-item">Alineación &amp; balanceo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ SERVICIOS ══════════════════════ -->
+  <section id="servicios" class="top-line">
+    <div class="wrap">
+
+      <div class="services-header">
+        <div class="reveal">
+          <p class="sec-label">Lo que hacemos</p>
+          <h2 class="sec-title">Nuestros<br>servicios</h2>
+        </div>
+        <p class="services-header-note reveal reveal-d2">
+          Trabajamos con vehículos nacionales e importados, con repuestos de primera calidad.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="svc-card reveal reveal-d1">
+          <span class="svc-num">01</span>
+          <svg class="svc-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="17"/>
+            <polyline points="24,13 24,25 31,30"/>
+            <circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/>
+          </svg>
+          <h3 class="svc-name">Mantención<br>Preventiva</h3>
+          <p class="svc-desc">Cambio de aceite, filtros, bujías y revisión general periódica para que tu auto funcione siempre en óptimas condiciones.</p>
+        </div>
+
+        <div class="svc-card reveal reveal-d2">
+          <span class="svc-num">02</span>
+          <svg class="svc-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="14" width="34" height="22" rx="3"/>
+            <line x1="7" y1="21" x2="41" y2="21"/>
+            <circle cx="16" cy="31" r="3"/>
+            <circle cx="32" cy="31" r="3"/>
+            <line x1="21" y1="31" x2="27" y2="31"/>
+            <path d="M15 14v-4M33 14v-4"/>
+          </svg>
+          <h3 class="svc-name">Diagnóstico<br>Computarizado</h3>
+          <p class="svc-desc">Lectura de códigos de falla OBD, análisis de sensores y diagnóstico electrónico preciso para identificar cualquier problema.</p>
+        </div>
+
+        <div class="svc-card reveal reveal-d3">
+          <span class="svc-num">03</span>
+          <svg class="svc-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13" cy="34" r="8"/>
+            <circle cx="35" cy="34" r="8"/>
+            <circle cx="13" cy="34" r="3" fill="currentColor" stroke="none"/>
+            <circle cx="35" cy="34" r="3" fill="currentColor" stroke="none"/>
+            <path d="M5 25h38M9 25l-1-9h32l-1 9"/>
+            <path d="M19 16l-3-6h16l-3 6"/>
+          </svg>
+          <h3 class="svc-name">Frenos y<br>Suspensión</h3>
+          <p class="svc-desc">Revisión, ajuste y cambio de pastillas, discos, amortiguadores y muelles. Tu seguridad es nuestra prioridad.</p>
+        </div>
+
+        <div class="svc-card reveal reveal-d1">
+          <span class="svc-num">04</span>
+          <svg class="svc-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="24,6 29,18 43,18 32,26 36,39 24,31 12,39 16,26 5,18 19,18"/>
+          </svg>
+          <h3 class="svc-name">Sistema<br>Eléctrico</h3>
+          <p class="svc-desc">Diagnóstico y reparación de instalaciones eléctricas, batería, alternador, motor de arranque y sistema de iluminación.</p>
+        </div>
+
+        <div class="svc-card reveal reveal-d2">
+          <span class="svc-num">05</span>
+          <svg class="svc-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="16" width="38" height="18" rx="3"/>
+            <line x1="12" y1="16" x2="12" y2="10"/>
+            <line x1="24" y1="16" x2="24" y2="8"/>
+            <line x1="36" y1="16" x2="36" y2="10"/>
+            <circle cx="17" cy="25" r="3"/>
+            <circle cx="31" cy="25" r="3"/>
+          </svg>
+          <h3 class="svc-name">Motor y<br>Transmisión</h3>
+          <p class="svc-desc">Reparación mayor de motor, caja de cambios, embrague y sistema de enfriamiento. Trabajo técnico con garantía.</p>
+        </div>
+
+        <div class="svc-card reveal reveal-d3">
+          <span class="svc-num">06</span>
+          <svg class="svc-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="24" cy="24" r="15"/>
+            <circle cx="24" cy="24" r="6"/>
+            <line x1="24" y1="9"  x2="24" y2="4"/>
+            <line x1="24" y1="44" x2="24" y2="39"/>
+            <line x1="9"  y1="24" x2="4"  y2="24"/>
+            <line x1="44" y1="24" x2="39" y2="24"/>
+            <line x1="13.1" y1="13.1" x2="9.4"  y2="9.4"/>
+            <line x1="34.9" y1="34.9" x2="38.6" y2="38.6"/>
+            <line x1="34.9" y1="13.1" x2="38.6" y2="9.4"/>
+            <line x1="13.1" y1="34.9" x2="9.4"  y2="38.6"/>
+          </svg>
+          <h3 class="svc-name">Alineación y<br>Balanceo</h3>
+          <p class="svc-desc">Alineación computarizada y balanceo de ruedas para mayor estabilidad, seguridad y menor desgaste de neumáticos.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ POR QUÉ ELEGIRNOS ══════════════════════ -->
+  <section id="porque" class="speed-bg">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="sec-label">Nuestra diferencia</p>
+        <h2 class="sec-title">¿Por qué<br>elegirnos?</h2>
+      </div>
+      <div class="pq-grid">
+
+        <div class="pq-card reveal reveal-d1">
+          <div class="pq-num">01</div>
+          <h3 class="pq-title">Experiencia técnica</h3>
+          <p class="pq-text">Años de trabajo en todo tipo de vehículos, nacionales e importados. Conocemos cada modelo, cada falla y su solución. Sin improvisaciones, sin excusas.</p>
+        </div>
+
+        <div class="pq-card reveal reveal-d2">
+          <div class="pq-num">02</div>
+          <h3 class="pq-title">Garantía de trabajo</h3>
+          <p class="pq-text">Cada reparación sale con garantía. Usamos repuestos de calidad comprobada y respaldamos nuestro trabajo. Tu tranquilidad es parte del servicio.</p>
+        </div>
+
+        <div class="pq-card reveal reveal-d3">
+          <div class="pq-num">03</div>
+          <h3 class="pq-title">Trato directo</h3>
+          <p class="pq-text">Te explicamos qué tiene tu auto, qué necesita y cuánto cuesta antes de empezar. Sin sorpresas en la boleta. Hablas directo con el mecánico.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ CONTACTO ══════════════════════ -->
+  <section id="contacto" class="top-line">
+    <div class="wrap">
+      <div class="contact-grid">
+
+        <!-- Left -->
+        <div class="reveal">
+          <p class="sec-label">Hablemos</p>
+          <h2 class="sec-title">Agenda tu<br>revisión</h2>
+          <p class="contact-desc">Escríbenos por WhatsApp y cotiza sin compromiso. Respondemos rápido y coordinamos una hora según tu disponibilidad.</p>
+
+          <a href="https://wa.me/56950114832" class="btn-whatsapp" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            +56 9 5011 4832
+          </a>
+
+          <ul class="info-list">
+            <li class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.67 19.79 19.79 0 01.22 1.11 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <p class="info-label">Teléfono</p>
+                <p class="info-value">+56 9 5011 4832</p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <p class="info-label">Dirección</p>
+                <p class="info-value">Próximamente — Chile</p>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <div>
+                <p class="info-label">Instagram</p>
+                <p class="info-value">@jotakautomotriz</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right panel -->
+        <div class="contact-panel reveal reveal-d2">
+          <h3 class="panel-title">¿Primera vez en el taller?</h3>
+          <p class="panel-text">Cuéntanos qué le pasa a tu vehículo por WhatsApp. Te respondemos con una cotización rápida, sin costo y sin compromiso.</p>
+
+          <table class="hours-table">
+            <tr><td>Lunes a viernes</td><td>9:00 — 19:00</td></tr>
+            <tr><td>Sábado</td>         <td>9:00 — 14:00</td></tr>
+            <tr><td>Domingo</td>        <td>Cerrado</td></tr>
+          </table>
+
+          <div class="btn-full">
+            <a href="https://wa.me/56950114832?text=Hola%20Jota%20K%2C%20quisiera%20una%20cotizaci%C3%B3n%20para%20mi%20veh%C3%ADculo"
+               class="btn-yellow" target="_blank" rel="noopener" style="width:100%;justify-content:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <span>Solicitar cotización</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ FOOTER ══════════════════════ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo-big">JK</div>
+          <div class="footer-logo-sub">Jota K Automotriz</div>
+        </div>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/jotakautomotriz/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/56950114832" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Jota K Automotriz &mdash; Todos los derechos reservados</span>
+        <span>Juan Carlos Beltrán</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════ JS ══════════════════════ -->
+  <script>
+    /* Navbar scroll */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    /* Hamburger */
+    const ham       = document.getElementById('ham');
+    const mobileNav = document.getElementById('mobileNav');
+    ham.addEventListener('click', () => {
+      const open = ham.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    function closeNav() {
+      ham.classList.remove('open');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* Scroll reveal */
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+    revealEls.forEach(el => io.observe(el));
+
+    /* Trigger hero immediately */
+    document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), 80 + i * 60);
+    });
+  </script>
+</body>
+</html>
